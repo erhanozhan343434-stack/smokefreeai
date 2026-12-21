@@ -471,6 +471,9 @@ class L10nNl extends L10n {
       'Dagelijkse herinneringen en ondersteunende meldingen';
 
   @override
+  String get settingsAdPrivacyOptions => 'Privacyopties voor advertenties';
+
+  @override
   String get settingsDangerTitle => 'GEVARENZONE';
 
   @override

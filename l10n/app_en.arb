@@ -662,6 +662,7 @@
   "@notificationDailyReminderBody": {
     "description": "Günlük hatırlatma bildiriminin metni"
   },
+  "settingsAdPrivacyOptions": "Ad privacy choices",
   "settingsDangerTitle": "DANGER ZONE",
   "@settingsDangerTitle": {
     "description": "Tehlikeli bölge başlığı"

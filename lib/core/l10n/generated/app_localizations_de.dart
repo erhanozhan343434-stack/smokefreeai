@@ -468,6 +468,9 @@ class L10nDe extends L10n {
       'Tägliche Erinnerungen und unterstützende Benachrichtigungen';
 
   @override
+  String get settingsAdPrivacyOptions => 'Datenschutzoptionen für Anzeigen';
+
+  @override
   String get settingsDangerTitle => 'GEFAHRENBEREICH';
 
   @override

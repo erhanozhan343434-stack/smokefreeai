@@ -133,6 +133,7 @@
   "settingsSaved": "تم حفظ معلوماتك.",
   "settingsNotificationsTitle": "الإشعارات",
   "settingsNotificationsBody": "تذكيرات يومية وإشعارات داعمة",
+  "settingsAdPrivacyOptions": "خيارات خصوصية الإعلانات",
   "settingsDangerTitle": "منطقة الخطر",
   "settingsDangerBody": "سيتم حذف ملفك الشخصي وسجلّك بالكامل نهائيًا، وسيبدأ التطبيق من جديد.",
   "settingsResetButton": "إعادة ضبط بياناتي",

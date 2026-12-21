@@ -133,6 +133,7 @@
   "settingsSaved": "你的信息已保存。",
   "settingsNotificationsTitle": "通知",
   "settingsNotificationsBody": "每日提醒和支持类通知",
+  "settingsAdPrivacyOptions": "广告隐私选项",
   "settingsDangerTitle": "危险区域",
   "settingsDangerBody": "你的个人资料和全部历史记录将被永久删除，应用将重新开始。",
   "settingsResetButton": "重置我的数据",

@@ -133,6 +133,7 @@
   "settingsSaved": "Tes informations ont été enregistrées.",
   "settingsNotificationsTitle": "NOTIFICATIONS",
   "settingsNotificationsBody": "Rappels quotidiens et notifications de soutien",
+  "settingsAdPrivacyOptions": "Options de confidentialité des annonces",
   "settingsDangerTitle": "ZONE DE DANGER",
   "settingsDangerBody": "Ton profil et tout ton historique seront définitivement supprimés et l'application repartira de zéro.",
   "settingsResetButton": "Réinitialiser mes données",

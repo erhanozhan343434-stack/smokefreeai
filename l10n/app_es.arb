@@ -133,6 +133,7 @@
   "settingsSaved": "Tu información se ha guardado.",
   "settingsNotificationsTitle": "NOTIFICACIONES",
   "settingsNotificationsBody": "Recordatorios diarios y notificaciones de apoyo",
+  "settingsAdPrivacyOptions": "Opciones de privacidad de anuncios",
   "settingsDangerTitle": "ZONA DE PELIGRO",
   "settingsDangerBody": "Tu perfil y todo tu historial se eliminarán permanentemente y la aplicación empezará de nuevo.",
   "settingsResetButton": "Restablecer mis datos",

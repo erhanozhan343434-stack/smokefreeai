@@ -462,6 +462,9 @@ class L10nEn extends L10n {
       'Daily reminders and support notifications';
 
   @override
+  String get settingsAdPrivacyOptions => 'Ad privacy choices';
+
+  @override
   String get settingsDangerTitle => 'DANGER ZONE';
 
   @override

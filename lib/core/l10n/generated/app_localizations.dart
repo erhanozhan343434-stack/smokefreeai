@@ -913,6 +913,12 @@ abstract class L10n {
   /// **'Daily reminders and support notifications'**
   String get settingsNotificationsBody;
 
+  /// No description provided for @settingsAdPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get settingsAdPrivacyOptions;
+
   /// Tehlikeli bölge başlığı
   ///
   /// In en, this message translates to:

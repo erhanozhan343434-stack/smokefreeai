@@ -468,6 +468,9 @@ class L10nRu extends L10n {
       'Ежедневные напоминания и поддерживающие уведомления';
 
   @override
+  String get settingsAdPrivacyOptions => 'Настройки конфиденциальности рекламы';
+
+  @override
   String get settingsDangerTitle => 'ОПАСНАЯ ЗОНА';
 
   @override

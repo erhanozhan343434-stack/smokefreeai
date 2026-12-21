@@ -450,6 +450,9 @@ class L10nZh extends L10n {
   String get settingsNotificationsBody => '每日提醒和支持类通知';
 
   @override
+  String get settingsAdPrivacyOptions => '广告隐私选项';
+
+  @override
   String get settingsDangerTitle => '危险区域';
 
   @override

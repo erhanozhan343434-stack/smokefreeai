@@ -22,3 +22,22 @@ Run the app on an Android or iOS device with
 `flutter run --dart-define=ADMOB_TEST_ADS=true`. In debug builds, open Settings
 and scroll to the bottom with a free account to see Google's sample banner.
 The banner stays hidden when the subscription status is unavailable.
+
+## Live AdMob configuration
+
+Register the Android and iOS apps separately. Both use
+`com.smokefreeai.mobile` as their package or bundle identifier.
+
+- Set `ADMOB_ANDROID_APP_ID` in the Android build environment. Set
+  `ADMOB_IOS_APP_ID` in `ios/Flutter/AdMob.xcconfig` or override it as an Xcode
+  build setting. Use the corresponding AdMob app ID from each registration.
+- Pass `--dart-define=ADMOB_LIVE_ADS=true` and the platform's
+  `--dart-define=ADMOB_ANDROID_BANNER_ID=...` or
+  `--dart-define=ADMOB_IOS_BANNER_ID=...` to the release build.
+- Configure the applicable messages in AdMob Privacy & messaging before
+  enabling live ads. The Settings banner requires Google UMP's permission to
+  request ads and allows users to reopen privacy options when required.
+
+Live requests use non-personalized banners without quit-profile or health
+data. Sample IDs, invalid IDs, and app IDs and ad units from different
+publishers cannot enable live requests.

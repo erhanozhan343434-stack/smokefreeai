@@ -133,6 +133,7 @@
   "settingsSaved": "Deine Angaben wurden gespeichert.",
   "settingsNotificationsTitle": "BENACHRICHTIGUNGEN",
   "settingsNotificationsBody": "Tägliche Erinnerungen und unterstützende Benachrichtigungen",
+  "settingsAdPrivacyOptions": "Datenschutzoptionen für Anzeigen",
   "settingsDangerTitle": "GEFAHRENBEREICH",
   "settingsDangerBody": "Dein Profil und dein gesamter Verlauf werden dauerhaft gelöscht und die App beginnt von vorn.",
   "settingsResetButton": "Meine Daten zurücksetzen",

@@ -464,6 +464,9 @@ class L10nAr extends L10n {
   String get settingsNotificationsBody => 'تذكيرات يومية وإشعارات داعمة';
 
   @override
+  String get settingsAdPrivacyOptions => 'خيارات خصوصية الإعلانات';
+
+  @override
   String get settingsDangerTitle => 'منطقة الخطر';
 
   @override

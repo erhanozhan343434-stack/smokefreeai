@@ -470,6 +470,9 @@ class L10nIt extends L10n {
       'Promemoria giornalieri e notifiche di supporto';
 
   @override
+  String get settingsAdPrivacyOptions => 'Opzioni sulla privacy degli annunci';
+
+  @override
   String get settingsDangerTitle => 'ZONA PERICOLOSA';
 
   @override

@@ -468,6 +468,10 @@ class L10nFr extends L10n {
       'Rappels quotidiens et notifications de soutien';
 
   @override
+  String get settingsAdPrivacyOptions =>
+      'Options de confidentialité des annonces';
+
+  @override
   String get settingsDangerTitle => 'ZONE DE DANGER';
 
   @override

@@ -6,33 +6,55 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'package:smokefree/core/config/purchases_ready_provider.dart';
+import 'package:smokefree/core/l10n/generated/app_localizations.dart';
 import 'package:smokefree/features/paywall/premium_status_provider.dart';
+import 'package:smokefree/features/settings/admob_consent.dart';
 
 class SettingsAdBanner extends ConsumerWidget {
   const SettingsAdBanner({super.key});
 
-  static const _enabled = bool.fromEnvironment('ADMOB_TEST_ADS');
+  static const bool _testEnabled =
+      kDebugMode && bool.fromEnvironment('ADMOB_TEST_ADS');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!_enabled || !kDebugMode || kIsWeb) return const SizedBox.shrink();
+    if (kIsWeb) return const SizedBox.shrink();
 
-    final adUnitId = switch (defaultTargetPlatform) {
-      TargetPlatform.android => 'ca-app-pub-3940256099942544/9214589741',
-      TargetPlatform.iOS => 'ca-app-pub-3940256099942544/2435281174',
-      _ => null,
-    };
-    if (adUnitId == null || !ref.watch(purchasesReadyProvider)) {
-      return const SizedBox.shrink();
-    }
-    if (ref.watch(isPremiumProvider).asData?.value != false) {
-      return const SizedBox.shrink();
+    final unitId = _testEnabled ? _testUnitId : liveBannerUnitId;
+    if (unitId == null) return const SizedBox.shrink();
+
+    final freeUser = ref.watch(purchasesReadyProvider) &&
+        ref.watch(isPremiumProvider).asData?.value == false;
+    if (_testEnabled) {
+      return freeUser ? _bannerFor(unitId) : const SizedBox.shrink();
     }
 
+    final consent = ref.watch(adMobConsentProvider).asData?.value;
+    if (consent == null) return const SizedBox.shrink();
+    return Column(
+      children: [
+        if (freeUser && consent.canShowAds) _bannerFor(unitId),
+        if (consent.showPrivacyOptions)
+          TextButton(
+            onPressed:
+                ref.read(adMobConsentProvider.notifier).showPrivacyOptions,
+            child: Text(L10n.of(context).settingsAdPrivacyOptions),
+          ),
+      ],
+    );
+  }
+
+  static String? get _testUnitId => switch (defaultTargetPlatform) {
+        TargetPlatform.android => 'ca-app-pub-3940256099942544/9214589741',
+        TargetPlatform.iOS => 'ca-app-pub-3940256099942544/2435281174',
+        _ => null,
+      };
+
+  Widget _bannerFor(String adUnitId) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth.floor();
-        return _TestBanner(
+        return _Banner(
           key: ValueKey((adUnitId, width)),
           adUnitId: adUnitId,
           width: width,
@@ -42,8 +64,8 @@ class SettingsAdBanner extends ConsumerWidget {
   }
 }
 
-class _TestBanner extends StatefulWidget {
-  const _TestBanner({
+class _Banner extends StatefulWidget {
+  const _Banner({
     required super.key,
     required this.adUnitId,
     required this.width,
@@ -53,10 +75,10 @@ class _TestBanner extends StatefulWidget {
   final int width;
 
   @override
-  State<_TestBanner> createState() => _TestBannerState();
+  State<_Banner> createState() => _BannerState();
 }
 
-class _TestBannerState extends State<_TestBanner> {
+class _BannerState extends State<_Banner> {
   static Future<InitializationStatus>? _initialization;
 
   BannerAd? _banner;

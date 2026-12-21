@@ -12,5 +12,16 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let adMob = FlutterMethodChannel(
+      name: "smokefree/admob",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    adMob.setMethodCallHandler { call, result in
+      if call.method == "getAppId" {
+        result(Bundle.main.object(forInfoDictionaryKey: "GADApplicationIdentifier") as? String)
+      } else {
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 }

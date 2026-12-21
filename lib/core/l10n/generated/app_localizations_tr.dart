@@ -464,6 +464,9 @@ class L10nTr extends L10n {
       'Günlük hatırlatma ve destek bildirimleri';
 
   @override
+  String get settingsAdPrivacyOptions => 'Reklam gizliliği seçenekleri';
+
+  @override
   String get settingsDangerTitle => 'TEHLİKELİ BÖLGE';
 
   @override

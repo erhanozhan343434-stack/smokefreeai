@@ -469,6 +469,9 @@ class L10nEl extends L10n {
       'Καθημερινές υπενθυμίσεις και υποστηρικτικές ειδοποιήσεις';
 
   @override
+  String get settingsAdPrivacyOptions => 'Επιλογές απορρήτου διαφημίσεων';
+
+  @override
   String get settingsDangerTitle => 'ΕΠΙΚΙΝΔΥΝΗ ΖΩΝΗ';
 
   @override
