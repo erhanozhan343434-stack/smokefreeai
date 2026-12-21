@@ -1,0 +1,135 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+import 'package:smokefree/core/config/purchases_ready_provider.dart';
+import 'package:smokefree/features/paywall/premium_status_provider.dart';
+
+class SettingsAdBanner extends ConsumerWidget {
+  const SettingsAdBanner({super.key});
+
+  static const _enabled = bool.fromEnvironment('ADMOB_TEST_ADS');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!_enabled || !kDebugMode || kIsWeb) return const SizedBox.shrink();
+
+    final adUnitId = switch (defaultTargetPlatform) {
+      TargetPlatform.android => 'ca-app-pub-3940256099942544/9214589741',
+      TargetPlatform.iOS => 'ca-app-pub-3940256099942544/2435281174',
+      _ => null,
+    };
+    if (adUnitId == null || !ref.watch(purchasesReadyProvider)) {
+      return const SizedBox.shrink();
+    }
+    if (ref.watch(isPremiumProvider).asData?.value != false) {
+      return const SizedBox.shrink();
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth.floor();
+        return _TestBanner(
+          key: ValueKey((adUnitId, width)),
+          adUnitId: adUnitId,
+          width: width,
+        );
+      },
+    );
+  }
+}
+
+class _TestBanner extends StatefulWidget {
+  const _TestBanner({
+    required super.key,
+    required this.adUnitId,
+    required this.width,
+  });
+
+  final String adUnitId;
+  final int width;
+
+  @override
+  State<_TestBanner> createState() => _TestBannerState();
+}
+
+class _TestBannerState extends State<_TestBanner> {
+  static Future<InitializationStatus>? _initialization;
+
+  BannerAd? _banner;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    try {
+      await (_initialization ??= MobileAds.instance.initialize());
+    } on Exception {
+      _initialization = null;
+      return;
+    }
+    if (!mounted) return;
+
+    try {
+      final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
+        widget.width,
+      );
+      if (!mounted || size == null) return;
+
+      final banner = BannerAd(
+        adUnitId: widget.adUnitId,
+        size: size,
+        request: const AdRequest(nonPersonalizedAds: true),
+        listener: BannerAdListener(
+          onAdLoaded: (ad) {
+            if (!mounted || ad != _banner) return;
+            setState(() => _loaded = true);
+          },
+          onAdFailedToLoad: (ad, error) {
+            if (ad == _banner) _discardBanner();
+          },
+        ),
+      );
+      _banner = banner;
+      await banner.load();
+    } on Exception {
+      _discardBanner();
+    }
+  }
+
+  void _discardBanner() {
+    final banner = _banner;
+    _banner = null;
+    if (banner != null) unawaited(banner.dispose());
+  }
+
+  @override
+  void dispose() {
+    _discardBanner();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final banner = _banner;
+    if (!_loaded || banner == null) return const SizedBox.shrink();
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 24),
+        child: SizedBox(
+          width: banner.size.width.toDouble(),
+          height: banner.size.height.toDouble(),
+          child: AdWidget(ad: banner),
+        ),
+      ),
+    );
+  }
+}

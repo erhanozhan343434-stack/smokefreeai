@@ -13,6 +13,7 @@ import 'package:smokefree/domain/models/quit_profile.dart';
 import 'package:smokefree/features/dashboard/dashboard_providers.dart';
 import 'package:smokefree/features/onboarding/onboarding_providers.dart';
 import 'package:smokefree/features/onboarding/widgets/profile_form_fields.dart';
+import 'package:smokefree/features/settings/settings_ad_banner.dart';
 import 'package:smokefree/features/settings/settings_providers.dart';
 
 final _appVersionProvider = FutureProvider<String>((ref) async {
@@ -275,6 +276,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _DangerZoneCard(onReset: () => _confirmReset(l10n)),
               const SizedBox(height: 24),
               const _VersionFooter(),
+              const SettingsAdBanner(),
             ],
           ),
         ),
