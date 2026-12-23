@@ -21,7 +21,8 @@ android {
         resValues = true
     }
     namespace = "com.smokefree.smokefree"
-    compileSdk = flutter.compileSdkVersion
+    // Google Mobile Ads pulls in AndroidX Lifecycle 2.11, which requires API 37.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
