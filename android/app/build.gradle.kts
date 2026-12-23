@@ -55,6 +55,8 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
+            manifestPlaceholders["admobAppId"] = System.getenv("ADMOB_ANDROID_APP_ID")
+                ?: "ca-app-pub-5084936695202470~5534489436"
         }
     }
 }

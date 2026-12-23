@@ -28,11 +28,12 @@ The banner stays hidden when the subscription status is unavailable.
 Register the Android and iOS apps separately. Both use
 `com.smokefreeai.mobile` as their package or bundle identifier.
 
-- Set `ADMOB_ANDROID_APP_ID` in the Android build environment. Set
-  `ADMOB_IOS_APP_ID` in `ios/Flutter/AdMob.xcconfig` or override it as an Xcode
-  build setting. Use the corresponding AdMob app ID from each registration.
-- Pass `--dart-define=ADMOB_LIVE_ADS=true` and the platform's
-  `--dart-define=ADMOB_ANDROID_BANNER_ID=...` or
+- Android release builds use the production app and banner IDs by default.
+  Override them with the `ADMOB_ANDROID_APP_ID` environment variable and
+  `--dart-define=ADMOB_ANDROID_BANNER_ID=...`, or disable live ads with
+  `--dart-define=ADMOB_LIVE_ADS=false`.
+- For iOS, set `ADMOB_IOS_APP_ID` in `ios/Flutter/AdMob.xcconfig` or override
+  it as an Xcode build setting. Pass `--dart-define=ADMOB_LIVE_ADS=true` and
   `--dart-define=ADMOB_IOS_BANNER_ID=...` to the release build.
 - Configure the applicable messages in AdMob Privacy & messaging before
   enabling live ads. The Settings banner requires Google UMP's permission to
