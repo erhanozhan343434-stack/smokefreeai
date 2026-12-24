@@ -11,17 +11,19 @@ import 'package:smokefree/features/paywall/premium_status_provider.dart';
 String? get liveBannerUnitId {
   if (kIsWeb || !kReleaseMode) return null;
 
-  final enabled = defaultTargetPlatform == TargetPlatform.android
-      ? const bool.fromEnvironment('ADMOB_LIVE_ADS', defaultValue: true)
-      : const bool.fromEnvironment('ADMOB_LIVE_ADS');
-  if (!enabled) return null;
+  if (!const bool.fromEnvironment('ADMOB_LIVE_ADS', defaultValue: true)) {
+    return null;
+  }
 
   final unitId = switch (defaultTargetPlatform) {
     TargetPlatform.android => const String.fromEnvironment(
         'ADMOB_ANDROID_BANNER_ID',
         defaultValue: 'ca-app-pub-5084936695202470/5583782866',
       ),
-    TargetPlatform.iOS => const String.fromEnvironment('ADMOB_IOS_BANNER_ID'),
+    TargetPlatform.iOS => const String.fromEnvironment(
+        'ADMOB_IOS_BANNER_ID',
+        defaultValue: 'ca-app-pub-5084936695202470/3185003160',
+      ),
     _ => '',
   };
   return unitId.isEmpty ? null : unitId;

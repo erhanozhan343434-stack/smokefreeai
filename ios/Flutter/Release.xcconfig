@@ -1,5 +1,5 @@
 #include "Generated.xcconfig"
-#include "AdMob.xcconfig"
+ADMOB_IOS_APP_ID = ca-app-pub-5084936695202470~7190687626
 CODE_SIGN_STYLE = Manual
 DEVELOPMENT_TEAM = V5A67BA77A
 PROVISIONING_PROFILE_SPECIFIER = SmokeFreeAI App Store
