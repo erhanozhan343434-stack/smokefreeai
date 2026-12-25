@@ -44,7 +44,8 @@ const AdMobConsentStatus _unavailable = (
 );
 
 final adMobConsentProvider =
-    AsyncNotifierProvider<AdMobConsent, AdMobConsentStatus>(AdMobConsent.new);
+    AsyncNotifierProvider.autoDispose<AdMobConsent, AdMobConsentStatus>(
+        AdMobConsent.new);
 
 class AdMobConsent extends AsyncNotifier<AdMobConsentStatus> {
   static const _native = MethodChannel('smokefree/admob');
@@ -61,12 +62,20 @@ class AdMobConsent extends AsyncNotifier<AdMobConsentStatus> {
 
     try {
       final appId = await _native.invokeMethod<String>('getAppId');
-      if (!isLiveAdMobPair(appId ?? '', unitId)) return _unavailable;
+      if (!isLiveAdMobPair(appId ?? '', unitId)) {
+        debugPrint('[AdMob] Banner skipped: invalid app and ad unit IDs.');
+        return _unavailable;
+      }
       if (!freeUser) return await _readStatus(allowAds: false);
 
       final formSucceeded = await (_initialConsent ??= _requestConsent());
-      return await _readStatus(allowAds: formSucceeded);
-    } on Exception {
+      if (!ref.mounted) return _unavailable;
+      // UMP may still allow requests using the consent from a previous session.
+      final status = await _readStatus(allowAds: true);
+      if (formSucceeded && ref.mounted) ref.keepAlive();
+      return status;
+    } on Exception catch (error) {
+      debugPrint('[AdMob] Consent check failed: ${error.runtimeType}.');
       return _unavailable;
     }
   }
@@ -76,18 +85,27 @@ class AdMobConsent extends AsyncNotifier<AdMobConsentStatus> {
     _consent.requestConsentInfoUpdate(
       ConsentRequestParameters(),
       () => updated.complete(true),
-      (_) => updated.complete(false),
+      (error) {
+        debugPrint('[AdMob] Consent update failed: code=${error.errorCode}.');
+        updated.complete(false);
+      },
     );
     final succeeded = await updated.future.timeout(
       const Duration(seconds: 15),
-      onTimeout: () => false,
+      onTimeout: () {
+        debugPrint('[AdMob] Consent update timed out.');
+        return false;
+      },
     );
     if (!succeeded || !ref.mounted) return false;
 
     var formSucceeded = false;
-    await ConsentForm.loadAndShowConsentFormIfRequired(
-      (error) => formSucceeded = error == null,
-    );
+    await ConsentForm.loadAndShowConsentFormIfRequired((error) {
+      formSucceeded = error == null;
+      if (error != null) {
+        debugPrint('[AdMob] Consent form failed: code=${error.errorCode}.');
+      }
+    });
     return formSucceeded;
   }
 
