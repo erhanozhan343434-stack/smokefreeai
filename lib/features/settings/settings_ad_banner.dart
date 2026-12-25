@@ -93,7 +93,8 @@ class _BannerState extends State<_Banner> {
   Future<void> _load() async {
     try {
       await (_initialization ??= MobileAds.instance.initialize());
-    } on Exception {
+    } on Exception catch (error) {
+      debugPrint('[AdMob] SDK initialization failed: ${error.runtimeType}.');
       _initialization = null;
       return;
     }
@@ -103,7 +104,11 @@ class _BannerState extends State<_Banner> {
       final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
         widget.width,
       );
-      if (!mounted || size == null) return;
+      if (!mounted) return;
+      if (size == null) {
+        debugPrint('[AdMob] Adaptive banner size unavailable.');
+        return;
+      }
 
       final banner = BannerAd(
         adUnitId: widget.adUnitId,
@@ -112,16 +117,22 @@ class _BannerState extends State<_Banner> {
         listener: BannerAdListener(
           onAdLoaded: (ad) {
             if (!mounted || ad != _banner) return;
+            debugPrint('[AdMob] Banner loaded.');
             setState(() => _loaded = true);
           },
           onAdFailedToLoad: (ad, error) {
-            if (ad == _banner) _discardBanner();
+            if (ad != _banner) return;
+            debugPrint('[AdMob] Banner load failed: '
+                'domain=${error.domain}, code=${error.code}.');
+            _discardBanner();
           },
         ),
       );
       _banner = banner;
+      debugPrint('[AdMob] Requesting banner.');
       await banner.load();
-    } on Exception {
+    } on Exception catch (error) {
+      debugPrint('[AdMob] Banner request failed: ${error.runtimeType}.');
       _discardBanner();
     }
   }
